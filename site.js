@@ -22,6 +22,8 @@ translate.href = url;
 
 // Public installation permits issued by convers.ar for these exact origins.
 const permits = {
+  "https://hornero-labs.vercel.app":
+    "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZW1iZWQ6dy1hNTJhY2U2ZjBiNWE0NzllYjBmNGYzYzQ2OGEyMDNmZSJ9..ujcoPVT5uwYLhCql.SZ5gJ6nRFX_gOQOtw2IDwMyfXYwCjPa07XRYpyxUfA.u44GfBj_MFgdmE5oaILDXA",
   "https://hornero-labs.com":
     "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZW1iZWQ6dy1hNTJhY2U2ZjBiNWE0NzllYjBmNGYzYzQ2OGEyMDNmZSJ9..gmchDJRGloRS7B-i.4jXtOQaPAPsfWYFfj8zYI4Y3TQqJoXe0.LdBMrEdS9gH0bpFtj7OTeA",
   "http://localhost:4173":
