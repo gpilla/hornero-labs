@@ -626,33 +626,20 @@ body:has(dialog[open]) {
   }
 }
 .signature {
-  --size: 234px;
   display: block;
-  position: relative;
   flex: none;
-  width: var(--size);
-  font:
-    normal calc(var(--size) * 0.112) / 1 Georgia,
-    serif;
-  letter-spacing: -0.07em;
-  mix-blend-mode: multiply;
+  width: min(248px, 76vw);
 }
 .signature img {
   display: block;
   width: 100%;
   height: auto;
-  transform: scaleX(-1);
-  mask-image: linear-gradient(90deg, black 96%, transparent);
 }
-.signature span {
-  position: absolute;
-  top: 31%;
-  left: 40%;
-  white-space: nowrap;
-}
-.signature strong {
-  color: var(--rust);
-  font-weight: inherit;
+@media (max-width: 900px) {
+  footer.wrap {
+    padding: 25px 0;
+    gap: 14px;
+  }
 }
 footer {
   gap: 24px;
