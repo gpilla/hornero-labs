@@ -6,7 +6,7 @@
     <title>Hornero Labs — Tecnología para pymes argentinas</title>
     <meta
       name="description"
-      content="Hornero Labs es la parte argentina de la colaboración con Tero Labs. Software a medida, integraciones y automatización para pymes."
+      content="Hornero Labs y Tero Labs colaboran de forma continua desde ambas orillas del Río de la Plata. Software a medida, integraciones y automatización para pymes."
     />
     <link rel="icon" href="icon.svg" />
     <link rel="stylesheet" href="styles.css" />
@@ -36,84 +36,124 @@
           <a
             class="talk"
             data-chat
-            href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe"
+            href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe?view=page"
             >Hablemos</a
           >
         </div>
       </div>
     </header>
-    <a class="mast" href="#inicio" aria-label="Hornero Labs, inicio">
-      <img
-        src="cabecera.webp"
-        alt=""
-        width="2172"
-        height="724"
-        fetchpriority="high"
-      />
-      <svg viewBox="0 0 2172 724" aria-hidden="true">
-        <defs>
-          <image id="art" href="cabecera.webp" width="2172" height="724" />
-          <clipPath id="crown">
-            <path
-              d="M1464 121L1555 110 1580 124Q1660 69 1741 140L1776 197Q1740 277 1660 266L1592 231 1566 181 1471 153Z"
-            />
-          </clipPath>
-          <clipPath id="plumes">
-            <path
-              d="M1898 460Q1940 471 1970 448Q2004 501 2057 581Q2118 666 2116 718L2093 713Q2039 688 2019 666Q1990 635 1971 615L1952 566L1919 505Z"
-            />
-          </clipPath>
-          <pattern
-            id="sky"
-            width="55"
-            height="52"
-            patternUnits="userSpaceOnUse"
-          >
-            <use href="#art" x="-1500" y="-175" />
-          </pattern>
-          <clipPath id="air">
-            <path
-              d="M1475 144L1486 120L1570 123Q1665 73 1733 135L1766 187L1606 198L1570 166Z"
-            />
-          </clipPath>
-          <clipPath id="bark">
-            <path d="M1935 524L2011 491L2046 542L1954 580Z" />
-          </clipPath>
-        </defs>
-        <g class="moving">
-          <!-- Sky behind the beak and crown, bark and paper behind the tail. -->
-          <g clip-path="url(#air)">
-            <rect x="1470" y="90" width="310" height="110" fill="url(#sky)" />
-          </g>
-          <path d="M1952 562L2030 540L2128 722H2030L1960 616Z" fill="white" />
-          <path
-            d="M1935 557L2026 540Q2003 592 1965 619L1944 590Z"
-            fill="#83bbdc"
-          />
-          <g clip-path="url(#bark)"><use href="#art" x="122" y="-35" /></g>
-          <g class="tail"><use href="#art" clip-path="url(#plumes)" /></g>
-          <g class="head">
-            <use href="#art" clip-path="url(#crown)" />
-            <g class="blink">
+    <div class="mast">
+      <a href="#inicio" aria-label="Hornero Labs, inicio">
+        <img
+          src="cabecera.webp"
+          alt=""
+          width="2172"
+          height="724"
+          fetchpriority="high"
+        />
+        <svg viewBox="0 0 2172 724" aria-hidden="true">
+          <defs>
+            <image id="art" href="cabecera.webp" width="2172" height="724" />
+            <clipPath id="crown">
               <path
-                d="M1631 148Q1647 131 1662 148Q1648 169 1631 148"
-                fill="#c57539"
+                d="M1479 137Q1498 112 1579 130Q1660 69 1741 140L1776 197Q1740 277 1660 266L1592 231 1566 181 1479 153Z"
               />
+            </clipPath>
+            <!-- Blend the moving feathers into the fixed plumage at the hip. -->
+            <linearGradient
+              id="tail-root"
+              gradientUnits="userSpaceOnUse"
+              x1="1920" y1="500" x2="1923" y2="513"
+            >
+              <stop stop-color="white" stop-opacity="0" />
+              <stop offset="1" stop-color="white" />
+            </linearGradient>
+            <mask id="tail-blend" maskUnits="userSpaceOnUse"
+              x="1890" y="450" width="282" height="274">
+              <rect x="1890" y="450" width="282" height="274" fill="url(#tail-root)" />
+            </mask>
+            <clipPath id="plumes">
               <path
-                d="M1631 148Q1647 160 1662 148"
-                stroke="#422519"
-                fill="none"
-                stroke-width="3"
+                d="M1926 506Q1950 504 1970 481Q1982 485 1996 499L2039 559L2056 584L2090 631L2127 700V724H2000L1972 636L1971 616Q1960 591 1953 566Q1938 536 1926 506Z"
               />
+            </clipPath>
+            <clipPath id="left-background">
+              <path d="M1926 513Q1938 525 1946 540L1966 567L1946 568Z" />
+            </clipPath>
+            <clipPath id="lower-sky">
+              <path d="M1946 567Q1957 566 1966 562L1992 601Q1981 611 1969 618Z" />
+            </clipPath>
+            <pattern
+              id="sky"
+              width="55"
+              height="52"
+              patternUnits="userSpaceOnUse"
+            >
+              <use href="#art" x="-1500" y="-175" />
+            </pattern>
+            <clipPath id="air">
+              <path
+                d="M1475 144L1486 120L1570 123Q1665 73 1733 135L1766 187L1606 198L1570 166Z"
+              />
+            </clipPath>
+          </defs>
+          <g class="moving">
+            <!-- Sky behind the beak and crown. -->
+            <g clip-path="url(#air)">
+              <rect x="1470" y="90" width="310" height="110" fill="url(#sky)" />
+            </g>
+            <g mask="url(#tail-blend)">
+              <!-- Extend the adjacent branch and sky under the left edge of the rotating tail. -->
+              <path d="M1969 618L2039 558L2128 664V724H1990Z" fill="white" />
+              <g clip-path="url(#left-background)">
+                <use href="#art" transform="matrix(-1 .54 .84 .7732 3411.28 -921.0456)" />
+              </g>
+              <g clip-path="url(#lower-sky)"><use href="#art" x="40" y="-12" /></g>
+              <g class="tail"><use href="#art" clip-path="url(#plumes)" /></g>
+            </g>
+            <g class="head">
+              <use href="#art" clip-path="url(#crown)" />
+              <g id="singing" visibility="hidden">
+                <!-- Clear only the lower edge of the closed bill. -->
+                <path fill="url(#sky)"
+                  d="M1483 136Q1511 129 1555 144L1556 154 1483 148Z" />
+                <path id="gape" fill="#50251e" />
+                <g id="mandible">
+                  <path fill="#102339"
+                    d="M1486 136Q1521 130 1606 161Q1580 160 1553 151Q1520 138 1486 137Q1484 137 1486 136Z" />
+                  <path fill="#415266"
+                    d="M1494 136Q1526 132 1601 160Q1537 139 1494 136Z" />
+                  <path fill="none" stroke="#d9b697" stroke-width=".8" stroke-linecap="round"
+                    d="M1527 138Q1550 141 1599 159" />
+                  <path fill="#b66448"
+                    d="M1554 144Q1571 144 1603 160Q1582 152 1554 144Z" />
+                </g>
+              </g>
+              <g class="blink">
+                <path
+                  d="M1631 148Q1647 131 1662 148Q1648 169 1631 148"
+                  fill="#c57539"
+                />
+                <path
+                  d="M1631 148Q1647 160 1662 148"
+                  stroke="#422519"
+                  fill="none"
+                  stroke-width="3"
+                />
+              </g>
             </g>
           </g>
-        </g>
-      </svg>
-      <div>
+        </svg>
+      </a>
+      <div class="brand">
         <strong translate="no">Hornero <span>Labs</span></strong>
-        <div class="label">Tecnología rioplatense</div>
+        <button type="button" class="label" aria-live="polite">
+          <span>Tecnología <span class="region"><span>rioplatense</span></span></span>
+        </button>
       </div>
-    </a>
+      <button class="song" type="button" aria-label="Escuchar el canto del hornero" hidden></button>
+      <audio preload="none"></audio>
+    </div>
     <main>
       <section class="wrap hero">
         <div>
@@ -124,7 +164,8 @@
         </div>
         <div>
           <p>
-            Somos la parte argentina de la colaboración con
+            Desde ambas orillas del Río de la Plata, colaboramos de forma
+            continua con el equipo de
             <a class="tero" translate="no" href="https://www.tero-labs.com/"
               >Tero Labs</a
             >. Juntos conectamos sistemas, automatizamos tareas y desarrollamos
@@ -134,12 +175,12 @@
             <a
               class="btn"
               data-chat
-              href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe"
-              >Contanos qué necesitás</a
+              href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe?view=page"
+              >Abrir el chat</a
             >
             <a class="down" href="#soluciones">Ver soluciones</a>
           </div>
-          <small>Primera charla sin costo y sin compromiso.</small>
+          <small>Charlá sin cargo con nuestro asistente de IA.</small>
         </div>
       </section>
       <section class="dark">
@@ -218,12 +259,25 @@
             </p>
           </article>
         </div>
-        <a
-          class="btn"
-          data-chat
-          href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe"
-          >Hablemos de tu proyecto</a
-        >
+        <article class="product" id="convers">
+          <img class="scene" src="convers-esquina.webp" alt="" width="1122" height="1402" loading="lazy" />
+          <div>
+            <h3 translate="no"><img src="convers.svg" alt="" width="44" height="44" />convers.ar</h3>
+            <p>
+              Desarrollamos convers.ar para que tu equipo pueda atender consultas
+              de WhatsApp, Instagram y la web desde una misma bandeja.
+              La IA responde las preguntas frecuentes y una persona puede seguir
+              la charla con todo el historial a mano.
+            </p>
+            <p>El chat de Hornero Labs funciona con convers.ar. Probalo con una consulta sobre tu negocio.</p>
+            <div class="links">
+              <a class="btn" data-chat
+                href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe?view=page"
+                >Probar el chat</a>
+              <a href="https://convers.ar/" target="_blank" rel="noopener">Conocé convers.ar ↗</a>
+            </div>
+          </div>
+        </article>
       </section>
       <section class="sky" id="casos">
         <div class="wrap">
@@ -301,7 +355,7 @@
         </div>
         <div>
           <p>
-            Hornero Labs es el equipo argentino que colabora con
+            En Hornero Labs trabajamos día a día con el equipo de
             <a class="tero" translate="no" href="https://www.tero-labs.com/"
               >Tero Labs</a
             >. Desde Buenos Aires, acompañamos a las pymes que quieren
@@ -330,8 +384,8 @@
           <a
             class="btn"
             data-chat
-            href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe"
-            >Conversá con Hornero</a
+            href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe?view=page"
+            >Abrir el chat de Hornero</a
           >
         </div>
       </section>
@@ -353,14 +407,14 @@
     </footer>
     <dialog aria-label="Chat de Hornero Labs">
       <div class="chat-bar">
-        <a
-          href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe"
-          target="_blank"
-          rel="noopener"
-          >Abrir en otra pestaña ↗</a
-        >
-        <form method="dialog"><button aria-label="Cerrar chat">×</button></form>
+        <img src="icon.svg" width="34" height="34" alt="" />
+        <span translate="no">Hornero Labs</span>
+        <a href="https://convers.ar/embed/w-a52ace6f0b5a479eb0f4f3c468a203fe?view=page"
+          target="_blank" rel="noopener" title="Abrir chat en otra pestaña"
+          aria-label="Abrir chat en otra pestaña">↗</a>
+        <form method="dialog"><button aria-label="Cerrar chat" autofocus>×</button></form>
       </div>
+      <div class="chat-loading" role="status" hidden>Abriendo el chat…</div>
       <iframe
         title="Conversá con Hornero"
         referrerpolicy="no-referrer"

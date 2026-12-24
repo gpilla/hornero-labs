@@ -169,6 +169,8 @@ small {
   margin-top: 24px;
   color: #526574;
   font-size: 13px;
+  text-wrap: balance;
+  line-height: 1.5;
 }
 small:before {
   content: "";
@@ -189,21 +191,47 @@ main {
   mix-blend-mode: multiply;
   color: var(--ink);
 }
+.mast > a {
+  display: block;
+  color: inherit;
+  cursor: default;
+}
+/* Follow the bird's silhouette as the banner scales. */
+.song {
+  position: absolute;
+  inset: 13% 2% 0 67%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  clip-path: polygon(
+    2% 5%, 20% 5%, 26% 2%, 34% 1%, 41% 4%, 48% 14%,
+    60% 20%, 70% 31%, 78% 50%, 100% 100%, 91% 100%,
+    73% 60%, 61% 58%, 58% 72%, 48% 73%, 56% 57%,
+    40% 76%, 34% 76%, 49% 54%, 36% 45%, 29% 36%,
+    24% 24%, 23% 15%, 17% 10%, 2% 8%
+  );
+}
+.mast:has(.song:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
 .mast img {
   width: 100%;
   height: auto;
   display: block;
 }
-.mast svg {
+.mast a svg {
   position: absolute;
   inset: 0;
   width: 100%;
 }
-.mast > div {
+.brand {
   position: absolute;
   top: 24%;
   left: 6.5%;
   text-align: center;
+  pointer-events: none;
 }
 .mast strong {
   font:
@@ -216,10 +244,35 @@ main {
   color: var(--rust);
 }
 .mast .label {
+  pointer-events: auto;
+  cursor: default;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: max-content;
+  margin-inline: auto;
+  min-height: 32px;
   font-size: 1.05vw;
   justify-content: center;
   letter-spacing: 0.32em;
-  margin-top: 1.9vw;
+  margin-top: calc(1.9vw - 16px + 0.58em);
+}
+/* Reserve the longer word so the rest of the line stays still. */
+.region {
+  display: inline-grid;
+  text-align: left;
+  vertical-align: bottom;
+}
+.region::before,
+.region > span {
+  grid-area: 1 / 1;
+}
+.region::before {
+  content: "riverplatense";
+  visibility: hidden;
 }
 .mast .label:after {
   content: "";
@@ -401,7 +454,7 @@ footer {
     width: 120%;
     margin: 5vw 0 3vw -20%;
   }
-  .mast > div {
+  .brand {
     left: 21%;
     top: 16%;
   }
@@ -416,7 +469,7 @@ footer {
   .mast .label {
     font-size: 1.55vw;
     letter-spacing: 0.14em;
-    margin-top: 3vw;
+    margin-top: calc(3vw - 16px + 0.58em);
   }
   .mast .label:before,
   .mast .label:after {
@@ -497,7 +550,7 @@ h1 em {
 .mast {
   margin-bottom: 0;
 }
-.mast svg {
+.mast a svg {
   overflow: visible;
 }
 .head {
@@ -505,7 +558,8 @@ h1 em {
   animation: look 7s ease-in-out infinite;
 }
 .tail {
-  transform-origin: 1945px 475px;
+  /* Pivot beneath the folded wing, in the illustration's viewBox. */
+  transform-origin: 1940px 472px;
   animation: flick 7s ease-in-out infinite;
 }
 @keyframes look {
@@ -532,19 +586,17 @@ h1 em {
 @keyframes flick {
   0%,
   17%,
-  29%,
-  53%,
-  64%,
+  27%,
+  58%,
+  66%,
   100% {
     transform: rotate(0);
   }
-  20%,
-  56% {
-    transform: rotate(-7deg);
+  19.5% {
+    transform: rotate(-5.7deg);
   }
-  24%,
   60% {
-    transform: rotate(1deg);
+    transform: rotate(-3deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -556,51 +608,124 @@ h1 em {
     animation: none;
   }
 }
-#contacto .btn {
-  color: var(--ink);
-  background: var(--paper);
+.btn[data-chat]::after, .talk::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  background: currentColor;
+  mask: url("convers.svg") center / contain no-repeat;
 }
-#contacto .btn:hover {
-  background: #9acdea;
+.talk::after { margin-left: 6px; }
+.product {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  margin-top: 56px;
+  border: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  border-radius: 20px;
+}
+.scene {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 78%;
+}
+.product > div {
+  align-self: center;
+  padding: clamp(30px, 4vw, 66px);
+}
+.product h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: bold clamp(36px, 4vw, 58px)/1 Arial, sans-serif;
+  letter-spacing: -.06em;
+  margin: 0 0 24px;
+}
+.product p {
+  color: #e1ebf2;
+  margin-bottom: 18px;
+}
+.product .links {
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 28px;
+}
+.product .btn, #contacto .btn {
+  background: var(--paper);
+  color: var(--ink);
+}
+.product .btn:hover, #contacto .btn:hover { background: #9acdea; }
+.product .links a:last-child:hover { color: #9acdea; }
+@media (max-width: 800px) {
+  .product { grid-template-columns: 1fr; margin-top: 32px; }
+  .scene { height: clamp(175px, 49vw, 300px); }
+  .product > div { padding: 26px 22px; }
+  .product p { font-size: 16px; }
 }
 dialog {
   padding: 0;
   border: 0;
   border-radius: 20px;
-  background: var(--paper);
-  color: var(--ink);
-  width: min(430px, 94vw);
-  height: min(720px, 92dvh);
+  background: #101820;
+  color: var(--paper);
+  width: min(460px, 96vw);
+  height: min(740px, calc(100dvh - 40px));
   max-height: none;
   max-width: none;
+  margin: auto 20px auto auto;
+  box-shadow: 0 20px 80px #071e334d;
+  overflow: hidden;
 }
 dialog[open] {
   display: flex;
   flex-direction: column;
 }
-dialog::backdrop {
-  background: #10293e77;
+dialog::backdrop { background: #10293e66; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: enter-chat .22s ease-out; }
+  @keyframes enter-chat {
+    from { opacity: 0; transform: translateX(18px); }
+  }
 }
 .chat-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 4px 12px 4px 18px;
-  font-size: 14px;
+  background: var(--ink);
+  padding: max(8px, env(safe-area-inset-top)) 10px 8px 18px;
+  gap: 10px;
+  font: 20px Georgia, serif;
+  letter-spacing: -.04em;
 }
-.chat-bar button {
+.chat-bar span { margin-right: auto; }
+.chat-bar a, .chat-bar button {
+  display: grid;
+  place-items: center;
   border: 0;
   background: none;
-  font-size: 30px;
+  border-radius: 50%;
+  font: 24px Arial, sans-serif;
   cursor: pointer;
   color: inherit;
   width: 42px;
   height: 42px;
 }
-iframe {
+.chat-bar a:hover, .chat-bar button:hover { background: #ffffff20; }
+.chat-loading { padding: 20px; }
+dialog iframe {
   border: 0;
   width: 100%;
   flex: 1;
+  min-height: 0;
+}
+@media (max-width: 560px) {
+  dialog { width: 100%; height: 100dvh; margin: 0; border-radius: 0; }
 }
 body:has(dialog[open]) {
   overflow: hidden;
