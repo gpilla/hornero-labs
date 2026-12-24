@@ -10,6 +10,9 @@
     />
     <link rel="icon" href="icon.svg" />
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="tero.js"></script>
+    <link rel="stylesheet" href="charla.css" />
+    <script defer src="charla.js"></script>
     <script defer src="site.js"></script>
   </head>
   <body id="inicio">
@@ -44,13 +47,100 @@
     </header>
     <div class="mast">
       <a href="#inicio" aria-label="Hornero Labs, inicio">
-        <img
-          src="cabecera.webp"
-          alt=""
-          width="2172"
-          height="724"
-          fetchpriority="high"
-        />
+        <div class="landscape">
+          <img
+            src="cabecera.webp"
+            alt=""
+            width="2172"
+            height="724"
+            fetchpriority="high"
+          />
+          <svg viewBox="0 0 2172 724" aria-hidden="true">
+            <defs>
+              <clipPath id="shore-window">
+                <ellipse cx="1739" cy="353" rx="369" ry="347" />
+              </clipPath>
+              <linearGradient id="shore-edge" x2="0" y2="1">
+                <stop offset="0" stop-color="black"/>
+                <stop offset=".16" stop-color="white"/>
+                <stop offset=".82" stop-color="white"/>
+                <stop offset="1" stop-color="black"/>
+              </linearGradient>
+              <mask id="shore-blend" maskUnits="userSpaceOnUse" x="1368" y="306" width="742" height="218">
+                <rect x="1368" y="306" width="742" height="218" fill="url(#shore-edge)"/>
+                <path d="M1910 306H2110V388L2040 373L1935 373Z M2108 419L2070 453L2000 496L1920 523H2110Z" fill="black"/>
+              </mask>
+            </defs>
+            <!-- Keep the perch in front while the two shores turn. Coordinates
+                 below use the rightmost 820 pixels of the illustration. -->
+            <defs>
+              <path id="twig" d="M0 609L28 596 49 593 72 584 90 584 119 585 146 590 164 585 191 593 214 600 241 593 282 586 314 580 347 571 373 560 401 557 430 550 472 544 510 533 551 526 606 511 643 501 675 488 716 460 761 429 790 399 820 384V470L771 494 731 521 697 544 641 557 595 566 560 571 516 588 480 595 452 606 413 610 377 641 350 647 310 644 274 654 234 661 207 664 174 654 114 639 77 640 0 668Z"/>
+              <!-- Trace the eucalyptus once. Its foreground stays with the perch. -->
+              <clipPath id="fixed-leaves">
+                <path d="M588 99C620 29 690 20 724 66Q710 61 689 72C654 82 610 60 588 99Z
+                  M522 229C529 153 596 91 668 137C648 136 645 153 612 162Q537 184 522 229Z
+                  M670 153C611 161 583 265 626 336C603 267 664 226 670 153Z
+                  M721 128Q643 166 696 314C687 251 736 218 721 128Z
+                  M674 209Q648 235 652 291Q657 264 674 243Z
+                  M726 216C679 248 718 339 767 362C741 325 756 272 726 216Z
+                  M756 90C712 135 786 208 762 251Q810 144 756 90Z
+                  M746 77Q728 40 776 6C758 31 768 49 746 77Z"/>
+                <path d="M724 64L743 65 780 55 789 62 751 83 735 119 710 139 689 147 682 139 712 116 675 116 675 78Z
+                  M722 162L762 178 759 209 725 203Z"/>
+                <path d="M655 133Q698 150 726 124L728 129Q696 152 655 136Z
+                  M647 134Q699 152 726 119L728 123Q699 155 647 136Z
+                  M691 140Q659 150 646 171L648 174Q667 150 691 143Z
+                  M728 192L722 230 726 226 731 193Z"/>
+              </clipPath>
+              <!-- Only the outer ellipse defines the silhouette. All scenery extends
+                   beyond it, including the sky behind the eucalyptus. -->
+              <clipPath id="disc-edge">
+                <ellipse cx="387" cy="353" rx="368" ry="346"/>
+              </clipPath>
+              <clipPath id="river-band">
+                <rect y="450" width="820" height="265"/>
+              </clipPath>
+              <linearGradient id="open-sky" x2="0" y2="1">
+                <stop stop-color="#66acd9"/>
+                <stop offset=".57" stop-color="#87c3e5"/>
+                <stop offset="1" stop-color="#79bbdf"/>
+              </linearGradient>
+              <filter id="soft-sky" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="6"/>
+              </filter>
+              <mask id="perch-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="724">
+                <rect width="820" height="724" fill="white"/>
+                <path fill="black" filter="url(#soft-sky)" d="M555 -40H850V400L674 369 574 356 567 249 486 247 504 147 554 92Z"/>
+                <path fill="black" d="M0 488L43 522 104 592 151 725H0Z"/>
+                <use href="#twig" fill="black" stroke="black" stroke-width="26"/>
+              </mask>
+              <image id="sky-face" x="-1352" width="2172" height="724"/>
+            </defs>
+            <g id="crossing" transform="translate(1352 0)">
+              <path fill="white" d="M8 0H820V383L742 447 665 515 598 547 405 583 338 619 200 629 105 585 26 477 8 421Z"/>
+              <ellipse cx="387" cy="353" rx="377" ry="354" fill="white"/>
+              <g id="turning-sky" clip-path="url(#disc-edge)">
+                <rect width="820" height="724" fill="url(#open-sky)"/>
+                <use href="#sky-face" opacity=".32" transform="translate(-60 -503) scale(4.5 4.3)"/>
+                <g clip-path="url(#river-band)">
+                  <use href="#sky-face" transform="translate(-416 -1492) scale(2 4.22)"/>
+                </g>
+                <g mask="url(#perch-cutout)">
+                  <use href="#sky-face" transform="translate(387 353) scale(1.008) translate(-387 -353)"/>
+                </g>
+                <g transform="translate(-1352 0)">
+                  <g id="uruguay-shore" mask="url(#shore-blend)">
+                    <image id="piriapolis" x="1368" y="305.36" width="744" height="220.74" preserveAspectRatio="none"/>
+                  </g>
+                </g>
+              </g>
+              <use href="#sky-face" clip-path="url(#fixed-leaves)"/>
+              <clipPath id="fixed-perch"><use href="#twig"/></clipPath>
+              <use href="#sky-face" clip-path="url(#fixed-perch)"/>
+            </g>
+            <use id="settled-shore" href="#uruguay-shore" clip-path="url(#shore-window)"/>
+          </svg>
+        </div>
         <svg viewBox="0 0 2172 724" aria-hidden="true">
           <defs>
             <image id="art" href="cabecera.webp" width="2172" height="724" />
@@ -95,6 +185,19 @@
               <path
                 d="M1475 144L1486 120L1570 123Q1665 73 1733 135L1766 187L1606 198L1570 166Z"
               />
+            </clipPath>
+            <!-- Separate silhouettes let the feet release and the tail steer. -->
+            <clipPath id="body-flight">
+              <path d="M1485 136Q1508 121 1577 137Q1616 101 1679 112Q1730 118 1775 213Q1912 265 1967 460L1936 491Q1900 492 1855 464Q1710 469 1651 390Q1585 323 1603 220L1579 170Q1533 139 1485 136Z"/>
+            </clipPath>
+            <clipPath id="tail-flight">
+              <path d="M1870 428L1944 417Q2040 549 2096 664Q2112 692 2112 716L2081 688L2080 710Q2065 707 2031 674L2035 687Q2010 684 1980 629L1933 533Z"/>
+            </clipPath>
+            <clipPath id="feet-flight">
+              <path d="M1741 449L1777 454L1773 478L1680 552L1711 562L1714 590L1702 569L1665 571L1633 620L1634 601L1651 574L1604 595L1617 579L1659 558L1757 476Z M1829 453L1845 461L1796 536L1816 545L1812 576L1805 551L1782 540L1741 554L1755 542L1782 531Z"/>
+            </clipPath>
+            <clipPath id="flight-crop">
+              <rect id="flight-cell" width="418" height="418" />
             </clipPath>
           </defs>
           <g class="moving">
@@ -143,16 +246,45 @@
               </g>
             </g>
           </g>
+          <g id="flight" visibility="hidden">
+            <g id="perched">
+              <use href="#art" clip-path="url(#feet-flight)" />
+              <g id="launch-body">
+                <use href="#art" clip-path="url(#tail-flight)" />
+                <use href="#art" clip-path="url(#body-flight)" />
+              </g>
+            </g>
+            <g id="airborne" style="display: none" clip-path="url(#flight-crop)">
+              <image id="tero-sheet" width="1254" height="2090" display="none" />
+              <image id="flight-sheet" width="1254" height="1254" />
+            </g>
+          </g>
         </svg>
       </a>
+      <button class="lapwing" hidden type="button" aria-label="Escuchar el canto del tero">
+        <img alt="" width="1254" height="1254" />
+        <canvas width="1254" height="1254" hidden></canvas>
+      </button>
       <div class="brand">
-        <strong translate="no">Hornero <span>Labs</span></strong>
+        <button class="wordmark" type="button" translate="no" disabled
+          aria-label="Hornero Labs, seguir el cursor" aria-pressed="false"><span class="bird-name" data-name="Hornero">Hornero</span> <span class="labs">Labs</span></button>
         <button type="button" class="label" aria-live="polite">
           <span>Tecnología <span class="region"><span>rioplatense</span></span></span>
         </button>
       </div>
       <button class="song" type="button" aria-label="Escuchar el canto del hornero" hidden></button>
+      <button class="branch" type="button" aria-label="Llamar al hornero" hidden></button>
       <audio preload="none"></audio>
+      <div id="charla" role="region" aria-label="Chat de Hornero Labs" hidden>
+        <div class="mensaje"><div id="texto" tabindex="0" aria-live="polite">Hola, ¿en qué te podemos ayudar?</div></div>
+        <div id="opciones"></div>
+        <form id="respuesta">
+          <input aria-label="Tu mensaje" maxlength="2000" placeholder="Escribí tu mensaje…" autocomplete="off" required>
+          <button aria-label="Enviar mensaje" type="submit">↑</button>
+        </form>
+        <div class="pie"><button id="alternativo" hidden>Abrir el panel de chat</button><span id="estado" role="status">Conectando…</span><button id="ver" aria-haspopup="dialog" hidden>Ver charla</button></div>
+        <div id="aviso">Chat con IA de <a href="https://convers.ar/" target="_blank" rel="noopener noreferrer">convers.ar</a>. El equipo puede leerlo. Evitá datos sensibles.</div>
+      </div>
     </div>
     <main>
       <section class="wrap hero">
@@ -166,8 +298,8 @@
           <p>
             Desde ambas orillas del Río de la Plata, colaboramos de forma
             continua con el equipo de
-            <a class="tero" translate="no" href="https://www.tero-labs.com/"
-              >Tero Labs</a
+            <a class="tero" id="show-tero" aria-label="Tero Labs, llamar al tero" translate="no" href="https://www.tero-labs.com/"
+              ><span class="bird-name" data-name="Tero">Tero</span> Labs</a
             >. Juntos conectamos sistemas, automatizamos tareas y desarrollamos
             software a medida para tu pyme.
           </p>
@@ -402,7 +534,11 @@
         <a class="tero" translate="no" href="https://www.tero-labs.com/"
           >Tero Labs</a
         >
-        · Adaptación argentina de Hornero Labs</span
+        · Adaptación argentina de Hornero Labs
+        <span id="tero-credit" hidden><br>
+          <a href="https://commons.wikimedia.org/wiki/File:Vanellus_Chilensis.ogg">Canto del tero · Eurico Zimbres</a>
+          · Fragmentos filtrados y nivelados · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>
+        </span></span
       >
     </footer>
     <dialog aria-label="Chat de Hornero Labs">
@@ -419,6 +555,11 @@
         title="Conversá con Hornero"
         referrerpolicy="no-referrer"
       ></iframe>
+    </dialog>
+    <dialog id="registro" aria-label="Historial del chat">
+      <button id="volver" autofocus>Volver ×</button>
+      <h2>Nuestra charla</h2>
+      <div></div>
     </dialog>
   </body>
 </html>

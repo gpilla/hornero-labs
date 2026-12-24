@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat real · Hornero Labs — Tecnología para pymes argentinas</title>
+    <meta
+      name="description"
+      content="Hornero Labs y Tero Labs colaboran de forma continua desde ambas orillas del Río de la Plata. Software a medida, integraciones y automatización para pymes."
+    />
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script defer src="https://convers.ar/convers.js"></script>
+    <script defer src="charla.js"></script>
+  <link rel="stylesheet" href="charla.css"></head>
+  <body id="inicio">
+    <header>
+      <div class="wrap bar">
+        <button id="menu" aria-controls="nav" aria-expanded="false">Menú</button>
+        <nav id="nav">
+          <a href="#soluciones">Soluciones</a>
+          <a href="#casos">Casos</a>
+          <a href="#proceso">Cómo trabajamos</a>
+          <a href="#nosotros">Nosotros</a>
+        </nav>
+        <div class="actions">
+          <a
+            class="lang"
+            translate="no"
+            href="https://translate.google.com/translate?sl=es&amp;tl=en&amp;u=https%3A%2F%2Fhornero-labs.com"
+            ><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+              <path d="M2 12h20" /></svg
+            ><span>English</span></a
+          >
+          <a
+            class="talk"
+            data-chat
+            href="#charla"
+            >Hablemos</a
+          >
+        </div>
+      </div>
+    </header>
+    <div class="mast">
+      <a href="#inicio" aria-label="Hornero Labs, inicio">
+        <img
+          src="../../cabecera.webp"
+          alt=""
+          width="2172"
+          height="724"
+          fetchpriority="high"
+        />
+        <svg viewBox="0 0 2172 724" aria-hidden="true">
+          <defs>
+            <image id="art" href="../../cabecera.webp" width="2172" height="724" />
+            <clipPath id="crown">
+              <path
+                d="M1479 137Q1498 112 1579 130Q1660 69 1741 140L1776 197Q1740 277 1660 266L1592 231 1566 181 1479 153Z"
+              />
+            </clipPath>
+            <!-- Blend the moving feathers into the fixed plumage at the hip. -->
+            <linearGradient
+              id="tail-root"
+              gradientUnits="userSpaceOnUse"
+              x1="1920" y1="500" x2="1923" y2="513"
+            >
+              <stop stop-color="white" stop-opacity="0" />
+              <stop offset="1" stop-color="white" />
+            </linearGradient>
+            <mask id="tail-blend" maskUnits="userSpaceOnUse"
+              x="1890" y="450" width="282" height="274">
+              <rect x="1890" y="450" width="282" height="274" fill="url(#tail-root)" />
+            </mask>
+            <clipPath id="plumes">
+              <path
+                d="M1926 506Q1950 504 1970 481Q1982 485 1996 499L2039 559L2056 584L2090 631L2127 700V724H2000L1972 636L1971 616Q1960 591 1953 566Q1938 536 1926 506Z"
+              />
+            </clipPath>
+            <clipPath id="left-background">
+              <path d="M1926 513Q1938 525 1946 540L1966 567L1946 568Z" />
+            </clipPath>
+            <clipPath id="lower-sky">
+              <path d="M1946 567Q1957 566 1966 562L1992 601Q1981 611 1969 618Z" />
+            </clipPath>
+            <pattern
+              id="sky"
+              width="55"
+              height="52"
+              patternUnits="userSpaceOnUse"
+            >
+              <use href="#art" x="-1500" y="-175" />
+            </pattern>
+            <clipPath id="air">
+              <path
+                d="M1475 144L1486 120L1570 123Q1665 73 1733 135L1766 187L1606 198L1570 166Z"
+              />
+            </clipPath>
+            <!-- Separate silhouettes let the feet release and the tail steer. -->
+            <clipPath id="body-flight">
+              <path d="M1485 136Q1508 121 1577 137Q1616 101 1679 112Q1730 118 1775 213Q1912 265 1967 460L1936 491Q1900 492 1855 464Q1710 469 1651 390Q1585 323 1603 220L1579 170Q1533 139 1485 136Z"/>
+            </clipPath>
+            <clipPath id="tail-flight">
+              <path d="M1870 428L1944 417Q2040 549 2096 664Q2112 692 2112 716L2081 688L2080 710Q2065 707 2031 674L2035 687Q2010 684 1980 629L1933 533Z"/>
+            </clipPath>
+            <clipPath id="feet-flight">
+              <path d="M1741 449L1777 454L1773 478L1680 552L1711 562L1714 590L1702 569L1665 571L1633 620L1634 601L1651 574L1604 595L1617 579L1659 558L1757 476Z M1829 453L1845 461L1796 536L1816 545L1812 576L1805 551L1782 540L1741 554L1755 542L1782 531Z"/>
+            </clipPath>
+            <clipPath id="flight-crop">
+              <rect id="flight-cell" width="418" height="418" />
+            </clipPath>
+          </defs>
+          <g class="moving">
+            <!-- Sky behind the beak and crown. -->
+            <g clip-path="url(#air)">
+              <rect x="1470" y="90" width="310" height="110" fill="url(#sky)" />
+            </g>
+            <g mask="url(#tail-blend)">
+              <!-- Extend the adjacent branch and sky under the left edge of the rotating tail. -->
+              <path d="M1969 618L2039 558L2128 664V724H1990Z" fill="white" />
+              <g clip-path="url(#left-background)">
+                <use href="#art" transform="matrix(-1 .54 .84 .7732 3411.28 -921.0456)" />
+              </g>
+              <g clip-path="url(#lower-sky)"><use href="#art" x="40" y="-12" /></g>
+              <g class="tail"><use href="#art" clip-path="url(#plumes)" /></g>
+            </g>
+            <g class="head">
+              <use href="#art" clip-path="url(#crown)" />
+              <g id="singing" visibility="hidden">
+                <!-- Clear only the lower edge of the closed bill. -->
+                <path fill="url(#sky)"
+                  d="M1483 136Q1511 129 1555 144L1556 154 1483 148Z" />
+                <path id="gape" fill="#50251e" />
+                <g id="mandible">
+                  <path fill="#102339"
+                    d="M1486 136Q1521 130 1606 161Q1580 160 1553 151Q1520 138 1486 137Q1484 137 1486 136Z" />
+                  <path fill="#415266"
+                    d="M1494 136Q1526 132 1601 160Q1537 139 1494 136Z" />
+                  <path fill="none" stroke="#d9b697" stroke-width=".8" stroke-linecap="round"
+                    d="M1527 138Q1550 141 1599 159" />
+                  <path fill="#b66448"
+                    d="M1554 144Q1571 144 1603 160Q1582 152 1554 144Z" />
+                </g>
+              </g>
+              <g class="blink">
+                <path
+                  d="M1631 148Q1647 131 1662 148Q1648 169 1631 148"
+                  fill="#c57539"
+                />
+                <path
+                  d="M1631 148Q1647 160 1662 148"
+                  stroke="#422519"
+                  fill="none"
+                  stroke-width="3"
+                />
+              </g>
+            </g>
+          </g>
+          <g id="flight" visibility="hidden">
+            <g id="perched">
+              <use href="#art" clip-path="url(#feet-flight)" />
+              <g id="launch-body">
+                <use href="#art" clip-path="url(#tail-flight)" />
+                <use href="#art" clip-path="url(#body-flight)" />
+              </g>
+            </g>
+            <g id="airborne" style="display: none" clip-path="url(#flight-crop)">
+              <image id="flight-sheet" width="1254" height="1254" />
+            </g>
+          </g>
+        </svg>
+      </a>
+      <div class="brand">
+        <button class="wordmark" type="button" translate="no" disabled
+          aria-label="Hornero Labs, seguir el cursor" aria-pressed="false">Hornero <span>Labs</span></button>
+        <button type="button" class="label" aria-live="polite">
+          <span>Tecnología <span class="region"><span>rioplatense</span></span></span>
+        </button>
+      </div>
+      <button class="song" type="button" aria-label="Escuchar el canto del hornero" hidden></button>
+      <audio preload="none"></audio>
+      <div id="charla" hidden>
+        <div class="mensaje"><div id="texto" tabindex="0" aria-live="polite">Hola, ¿en qué te podemos ayudar?</div></div>
+        <div id="opciones"></div><form id="respuesta">
+          <input aria-label="Tu mensaje" maxlength="2000" placeholder="Escribí tu mensaje…" autocomplete="off" required>
+          <button aria-label="Enviar mensaje" type="submit">↑</button>
+        </form>
+        <div class="pie"><span id="estado">Chat real · convers.ar</span><button id="ver" hidden>Ver charla</button></div>
+        <div id="aviso">Chat con IA de <a href="https://convers.ar/" target="_blank" rel="noopener noreferrer">convers.ar</a>. El equipo puede leerlo. Evitá datos sensibles.</div>
+      </div>
+    </div>
+    <main>
+      <section class="wrap hero">
+        <div>
+          <h1>
+            <span>Menos vueltas.</span><br /><span>Más tiempo para</span>
+            <em>tu negocio.</em>
+          </h1>
+        </div>
+        <div>
+          <p>
+            Desde ambas orillas del Río de la Plata, colaboramos de forma
+            continua con el equipo de
+            <a class="tero" translate="no" href="https://www.tero-labs.com/"
+              >Tero Labs</a
+            >. Juntos conectamos sistemas, automatizamos tareas y desarrollamos
+            software a medida para tu pyme.
+          </p>
+          <div class="links">
+            <a
+              class="btn"
+              data-chat
+              href="#charla"
+              >Abrir el chat</a
+            >
+            <a class="down" href="#soluciones">Ver soluciones</a>
+          </div>
+          <small>Charlá sin cargo con nuestro asistente de IA.</small>
+        </div>
+      </section>
+      <section class="dark">
+        <div class="wrap split">
+          <div>
+            <div class="label">El día a día</div>
+            <h2>¿Te pasa algo de esto?</h2>
+          </div>
+          <div>
+            <details>
+              <summary>Todo termina pasando por mí</summary>
+              <p>
+                Revisamos qué decisiones puede tomar tu equipo con reglas claras
+                y armamos alertas para las excepciones.
+              </p>
+            </details>
+            <details>
+              <summary>Cargamos el mismo dato dos veces</summary>
+              <p>
+                Conectamos los pedidos con la facturación para que tu equipo
+                solo tenga que revisar las diferencias.
+              </p>
+            </details>
+            <details>
+              <summary>Los sistemas no se hablan</summary>
+              <p>
+                Sincronizamos la tienda y el depósito para que ambos vean el
+                mismo stock disponible.
+              </p>
+            </details>
+            <details>
+              <summary>Vendemos más, ¿pero cuánto nos queda?</summary>
+              <p>
+                Cruzamos ventas, costos y comisiones para mostrarte el margen
+                por producto y canal.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="soluciones">
+        <div class="label">01 / Soluciones</div>
+        <h2>¿Qué querés simplificar?</h2>
+        <div class="grid">
+          <article>
+            <svg viewBox="0 0 40 40">
+              <rect x="3" y="3" width="22" height="22" rx="5" />
+              <rect x="15" y="15" width="22" height="22" rx="5" />
+            </svg>
+            <h3>Integración de sistemas</h3>
+            <p>
+              Conectá tu tienda, tus medios de pago y tu sistema contable. Cada
+              venta se registra una sola vez.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 40 40">
+              <path
+                d="M5 20A15 15 0 0 1 31 10l4 5m0-10v10H25m10 5A15 15 0 0 1 9 30l-4-5m0 10V25h10"
+              />
+            </svg>
+            <h3>Automatización con IA</h3>
+            <p>
+              Extraé datos de facturas, clasificá consultas y prepará respuestas
+              para que tu equipo las revise antes de enviarlas.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 40 40">
+              <path d="M13 10 3 20l10 10m14-20 10 10-10 10M23 4l-6 32" />
+            </svg>
+            <h3>Software a medida</h3>
+            <p>
+              Organizá pedidos, stock y compras en un solo lugar, con una vista
+              para cada rol de tu equipo.
+            </p>
+          </article>
+        </div>
+        <article class="product" id="convers">
+          <img class="scene" src="../../convers-esquina.webp" alt="" width="1122" height="1402" loading="lazy" />
+          <div>
+            <h3 translate="no"><img src="../../convers.svg" alt="" width="44" height="44" />convers.ar</h3>
+            <p>
+              Desarrollamos convers.ar para que tu equipo pueda atender consultas
+              de WhatsApp, Instagram y la web desde una misma bandeja.
+              La IA responde las preguntas frecuentes y una persona puede seguir
+              la charla con todo el historial a mano.
+            </p>
+            <p>El chat de Hornero Labs funciona con convers.ar. Probalo con una consulta sobre tu negocio.</p>
+            <div class="links">
+              <a class="btn" data-chat
+                href="#charla"
+                >Probar el chat</a>
+              <a href="https://convers.ar/" target="_blank" rel="noopener">Conocé convers.ar ↗</a>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="sky" id="casos">
+        <div class="wrap">
+          <div class="label">02 / Casos de uso</div>
+          <h2>Dos ejemplos en la práctica</h2>
+          <div class="grid">
+            <article>
+              <b>Comercio</b>
+              <h3>Un solo stock para el local y la web</h3>
+              <p>
+                Una zapatería vende el último par de un talle en el mostrador.
+                Al cobrar, la caja actualiza la tienda online y suma ese talle a
+                la lista de reposición.
+              </p>
+            </article>
+            <article>
+              <b>Hotelería</b>
+              <h3>De la reserva al cierre de caja</h3>
+              <p>
+                Un hotel recibe señas por transferencia. El sistema cruza los
+                pagos con las reservas y le muestra a recepción cuáles necesitan
+                revisión antes del cierre.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="proceso" class="wrap split">
+        <div>
+          <div class="label">03 / Cómo trabajamos</div>
+          <h2>Una mejora por vez</h2>
+        </div>
+        <ol>
+          <li>
+            <h3>Escuchamos</h3>
+            <p>
+              Nos mostrás un día de trabajo y vemos juntos dónde se pierde
+              tiempo.
+            </p>
+          </li>
+          <li>
+            <h3>Priorizamos</h3>
+            <p>
+              Acordamos qué resolver primero, cuánto va a costar, en qué plazo y
+              cómo medir el cambio.
+            </p>
+          </li>
+          <li>
+            <h3>Construimos</h3>
+            <p>
+              Armamos una primera versión con las herramientas que ya te sirven.
+            </p>
+          </li>
+          <li>
+            <h3>Acompañamos</h3>
+            <p>
+              Probamos con tu equipo, medimos el resultado y ajustamos según el
+              uso diario.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section id="nosotros" class="wrap split">
+        <div>
+          <div class="label">04 / Nosotros</div>
+          <h2>Una colaboración rioplatense</h2>
+          <img
+            class="nest"
+            src="../../nido.webp"
+            width="900"
+            height="600"
+            loading="lazy"
+            alt="La casita de barro del hornero en la horqueta de una rama"
+          />
+        </div>
+        <div>
+          <p>
+            En Hornero Labs trabajamos día a día con el equipo de
+            <a class="tero" translate="no" href="https://www.tero-labs.com/"
+              >Tero Labs</a
+            >. Desde Buenos Aires, acompañamos a las pymes que quieren
+            simplificar su trabajo diario.
+          </p>
+          <p>
+            Elegimos al hornero por su casita. La construye de a poco, con el
+            barro que tiene a mano. Esa idea también guía nuestro trabajo.
+            Empezamos por lo que ya tenés y construimos con vos.
+          </p>
+          <p>
+            Todo el crédito por la propuesta original, el enfoque de trabajo y
+            el diseño que inspiró esta página es de Tero Labs.
+          </p>
+          <a class="btn" href="https://www.tero-labs.com/">Conocé Tero Labs</a>
+        </div>
+      </section>
+      <section id="contacto" class="dark">
+        <div class="wrap">
+          <div class="label">Hablemos</div>
+          <h2>¿Qué te está quitando tiempo?</h2>
+          <p>
+            Contanos a qué se dedica tu pyme y qué te gustaría mejorar. La
+            primera charla es sin cargo.
+          </p>
+          <a
+            class="btn"
+            data-chat
+            href="#charla"
+            >Abrir el chat de Hornero</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a
+        class="signature"
+        href="#inicio"
+        translate="no"
+        aria-label="Hornero Labs, inicio"
+        ><img src="../../firma-arcilla.png" width="2220" height="396" alt="Hornero Labs" /></a
+      ><span
+        >Propuesta y diseño originales de
+        <a class="tero" translate="no" href="https://www.tero-labs.com/"
+          >Tero Labs</a
+        >
+        · Adaptación argentina de Hornero Labs</span
+      >
+    </footer>
+    <dialog id="registro" aria-label="Chat real · convers.ar"><button id="volver">Volver ×</button><h2>Nuestra charla</h2><div></div></dialog></body></html>

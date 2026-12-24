@@ -1,0 +1,61 @@
+.brand{transition:transform .48s ease,opacity .32s;transform-origin:left top}
+.brand .label{transition:opacity .18s}
+.conversando .brand{transform:translateY(-7.5vw) scale(.25)}
+.conversando .label{visibility:hidden;opacity:0}
+#charla{position:absolute;left:6.5%;width:54%;top:14%;animation:aparece .35s .1s both}
+@keyframes aparece{from{opacity:0;transform:translateY(5px)}}
+.mensaje{position:relative;display:flex;align-items:center;min-height:8.6vw;background:#f3f6fa;border:1px solid #ccd9df;border-radius:1.7vw;padding:1.55vw 2.15vw;font:normal 2.72vw/1.1 Georgia;letter-spacing:-.04em;text-wrap:pretty}
+.mensaje:after,.mensaje:before{content:"";position:absolute;left:100%;top:1.65vw;width:5.9vw;height:1.8vw;background:#ccd9df;clip-path:polygon(0 0,100% 0,0 100%)}
+.mensaje:after{background:inherit;transform:translate(-2px,1px) scale(.94,.91);transform-origin:left top}
+#respuesta,.pie{display:flex;align-items:center;justify-content:space-between}
+#respuesta{margin:1.3vw 1vw .6vw 0;border-bottom:1px solid #8b999e;padding:0 0 .65vw;gap:8px}
+#respuesta:focus-within{border-color:var(--ink)}
+#respuesta input{border:0;background:none;outline:none;font:normal clamp(16px,1.42vw,24px) Arial;min-width:0;flex:1;color:inherit;padding:5px 0}
+#respuesta button{border:0;border-radius:50%;background:var(--rust);color:white;font:24px Arial;width:clamp(36px,3.2vw,54px);aspect-ratio:1;cursor:pointer}
+.pie{color:#566774;font-size:12px;margin-right:1vw}
+.pie button,#volver{border:0;color:var(--rust);font:600 13px Arial;padding:3px 0;cursor:pointer;background:none}
+#registro[open]{display:block;position:fixed;inset:0;margin:auto;width:min(90%,550px);height:fit-content;max-height:70dvh;overflow:auto;padding:28px;background:var(--paper);color:var(--ink);border-radius:20px}
+#registro h2{font-size:30px;margin:0 0 20px}
+#volver{float:right}
+#registro p{font:16px/1.45 Arial;overflow-wrap:anywhere;margin:15px 0}
+#registro b{display:block;color:var(--rust);font-size:13px}
+@media(max-width:900px){
+.conversando .brand{opacity:0;visibility:hidden}
+.conversando .mast{padding-bottom:100px}
+#charla{inset:0 0 auto 16.6667%;width:auto;height:40vw}
+.mensaje{position:absolute;top:1vw;left:5%;width:48%;border-radius:15px;min-height:19vw;font-size:clamp(18px,4.6vw,32px);padding:2.5vw 3vw}
+.mensaje:before,.mensaje:after{top:5.5vw;width:7.5vw;height:3vw}
+.mensaje.larga{font-size:clamp(15px,3.9vw,29px)}
+#respuesta,.pie{position:absolute;left:6.5%;width:87%;top:100%;margin:0}
+#respuesta{padding:7px 0}
+.pie{top:calc(100% + 60px)}
+}
+@media(prefers-reduced-motion:reduce){#charla,.brand{animation:none;transition:none}}
+.mensaje{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:2.45vw}
+.mensaje.larga{font-size:clamp(17px,1.65vw,29px);line-height:1.27;letter-spacing:-.02em;padding-top:1.2vw;max-height:10vw;overflow:auto;text-wrap:wrap}
+#aviso{font:12px/1.35 Arial;color:#576776;margin:5px 0}
+#estado{max-width:79%;line-height:1.25}
+#registro p{white-space:pre-wrap}
+#opciones{display:flex;gap:6px;overflow:auto}
+#opciones:not(:empty){padding-top:6px}
+#opciones button{border:1px solid #b2c7ce;background:transparent;color:var(--ink);font:14px Arial;border-radius:18px;white-space:nowrap;padding:6px 12px;cursor:pointer}
+#respuesta button:disabled{opacity:.55}
+#respuesta{margin-top:.7vw}
+@media(max-width:1100px) and (min-width:901px){.conversando .mast{padding-bottom:65px}#charla{top:4.7vw}#aviso{position:absolute;top:29vw}}
+@media(max-width:900px){
+  .conversando .mast{padding-bottom:160px}
+  .mensaje{padding:2.5vw 3vw}
+  .mensaje.larga{max-height:29vw;padding:1.5vw 2vw;font-size:clamp(15px,3.65vw,24px)}
+  #opciones,#aviso{position:absolute;left:6.5%;width:87%;top:100%}
+  #opciones:not(:empty)~#respuesta{margin-top:40px}
+  #opciones:not(:empty)~.pie,#opciones:not(:empty)~#aviso{transform:translateY(40px)}
+  #aviso{top:calc(100% + 85px)}
+}
+.conversando .talk:after{display:none}
+.mensaje.larga{overflow:visible;max-height:none;padding-block:1.1vw}
+#texto{max-height:7.4vw;overflow:auto;scrollbar-width:thin}
+#texto:focus-visible{outline:2px solid var(--blue)}
+@media(max-width:900px){
+  .mensaje.larga{padding-block:1.6vw}
+  #texto{max-height:25vw}
+}

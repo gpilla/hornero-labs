@@ -1,0 +1,290 @@
+.brand {
+  transition:
+    transform 0.48s ease,
+    opacity 0.32s;
+  transform-origin: left top;
+}
+.conversando .brand {
+  transform: translateY(-7.5vw) scale(0.25);
+}
+.conversando .label {
+  visibility: hidden;
+}
+.conversando .talk::after {
+  display: none;
+}
+#charla {
+  position: absolute;
+  left: 6.5%;
+  width: 54%;
+  top: 14%;
+  animation: appear-chat 0.35s 0.1s both;
+}
+@keyframes appear-chat {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.mensaje {
+  position: relative;
+  min-height: 8.6vw;
+  background: #f3f6fa;
+  border: 1px solid #ccd9df;
+  border-radius: 1.7vw;
+  padding: 2.45vw 2.15vw 1.55vw;
+  font:
+    normal 2.72vw / 1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  text-wrap: pretty;
+}
+.mensaje:after,
+.mensaje:before {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 1.65vw;
+  width: 5.9vw;
+  height: 1.8vw;
+  background: #ccd9df;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.mensaje:after {
+  background: inherit;
+  transform: translate(-2px, 1px) scale(0.94, 0.91);
+  transform-origin: left top;
+}
+.mensaje.larga {
+  line-height: 1.27;
+  letter-spacing: -0.02em;
+  padding-block: 1.1vw;
+  text-wrap: wrap;
+}
+#texto,
+#registro p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#texto {
+  font-size: max(16px, 1rem, var(--ajuste, 1em));
+  max-height: 7.4vw;
+  max-height: max(1lh, round(down, 7.4vw, 1lh));
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#texto:focus-visible {
+  outline: 2px solid var(--blue);
+}
+#respuesta,
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#respuesta {
+  margin: 0.7vw 1vw 0.6vw 0;
+  border-bottom: 1px solid #8b999e;
+  padding: 0 0 0.65vw;
+  gap: 8px;
+}
+#respuesta:focus-within {
+  border-color: var(--ink);
+}
+#respuesta input {
+  border: 0;
+  background: none;
+  outline: none;
+  font: normal clamp(16px, 1.42vw, 24px) Arial;
+  min-width: 0;
+  flex: 1;
+  color: inherit;
+  padding: 5px 0;
+}
+#respuesta button {
+  border: 0;
+  border-radius: 50%;
+  background: var(--rust);
+  color: white;
+  font: 24px Arial;
+  width: clamp(36px, 3.2vw, 54px);
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+#respuesta button:disabled {
+  opacity: 0.55;
+}
+.pie {
+  color: #566774;
+  font-size: 12px;
+  margin-right: 1vw;
+}
+.pie button,
+#volver {
+  border: 0;
+  color: var(--rust);
+  font: 600 13px Arial;
+  padding: 3px 0;
+  cursor: pointer;
+  background: none;
+}
+#aviso {
+  font: 12px / 1.35 Arial;
+  color: #576776;
+  margin: 5px 0;
+}
+#aviso a {
+  text-decoration: underline;
+}
+#estado {
+  max-width: 79%;
+  line-height: 1.25;
+}
+#registro[open] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90%, 550px);
+  height: fit-content;
+  max-height: 70dvh;
+  overflow: auto;
+  padding: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 20px;
+}
+#registro h2 {
+  font-size: 30px;
+  margin: 0 0 20px;
+}
+#volver {
+  float: right;
+}
+#registro p {
+  font: 16px / 1.45 Arial;
+  margin: 15px 0;
+}
+#registro b {
+  display: block;
+  color: var(--rust);
+  font-size: 13px;
+}
+#opciones {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+}
+#opciones:not(:empty) {
+  padding-top: 6px;
+}
+#opciones button {
+  border: 1px solid #b2c7ce;
+  background: transparent;
+  color: var(--ink);
+  font: 14px Arial;
+  border-radius: 18px;
+  white-space: nowrap;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+/* Keep the controls clear of the leaves at the ends of the branch. */
+@media (min-width: 901px) {
+  .conversando .mast:has(#opciones:not(:empty)) {
+    padding-bottom: 56px;
+  }
+  #charla {
+    top: 4.7vw;
+  }
+  #opciones:not(:empty) ~ .pie,
+  #opciones:not(:empty) ~ #aviso {
+    position: absolute;
+    width: 100%;
+    top: 29vw;
+  }
+  #opciones:not(:empty) ~ #aviso {
+    top: calc(29vw + 20px);
+  }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .conversando .mast {
+    padding-bottom: 56px;
+  }
+  #respuesta, .pie {
+    margin-right: 10vw;
+  }
+  #aviso {
+    position: absolute;
+    top: 29vw;
+  }
+}
+@media (max-width: 900px) {
+  .conversando .brand {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .conversando .mast {
+    padding-bottom: 160px;
+  }
+  #charla {
+    inset: 0 0 auto 16.6667%;
+    width: auto;
+    height: 40vw;
+  }
+  .mensaje {
+    position: absolute;
+    top: 1vw;
+    left: 5%;
+    width: 48%;
+    border-radius: 15px;
+    min-height: 19vw;
+    font-size: clamp(18px, 4.6vw, 32px);
+    padding: 2.5vw 3vw;
+  }
+  .mensaje:before,
+  .mensaje:after {
+    top: 5.5vw;
+    width: 7.5vw;
+    height: 3vw;
+  }
+  .mensaje.larga {
+    padding: 1.6vw 2vw;
+  }
+  #texto {
+    max-height: 25vw;
+    max-height: max(1lh, round(down, 25vw, 1lh));
+  }
+  #respuesta,
+  .pie,
+  #opciones,
+  #aviso {
+    position: absolute;
+    left: 6.5%;
+    width: 87%;
+    top: 100%;
+    margin: 0;
+  }
+  #respuesta {
+    padding: 7px 0;
+  }
+  .pie {
+    top: calc(100% + 60px);
+  }
+  #aviso {
+    top: calc(100% + 85px);
+  }
+  #opciones:not(:empty) ~ #respuesta {
+    margin-top: 40px;
+  }
+  #opciones:not(:empty) ~ .pie,
+  #opciones:not(:empty) ~ #aviso {
+    transform: translateY(40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #charla,
+  .brand {
+    animation: none;
+    transition: none;
+  }
+}

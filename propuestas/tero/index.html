@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tero en la rama · Boceto de movimiento</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#172f44;background:#fffcf6;font:16px system-ui;display:grid;min-height:100svh;align-content:center}
+main{width:min(1180px,94%);margin:auto;display:flex;align-items:center;justify-content:space-around}
+section{max-width:410px;padding:20px}
+h1{font:normal clamp(44px,5vw,76px)/1 Georgia;letter-spacing:-.06em;margin:18px 0}
+em{color:#ad4c2c;font-style:normal}
+small{letter-spacing:.2em;font-size:11px;font-weight:650}
+p{line-height:1.6}
+figure{position:relative;width:min(60%,75vh);aspect-ratio:1;margin:0;overflow:hidden;mix-blend-mode:multiply;cursor:pointer}
+figure>img{position:absolute;height:100%;right:0}
+canvas,#still{position:absolute;left:2.2%;top:12.6%;width:77.94%;height:auto}
+button{border:1px solid;border-radius:30px;padding:11px 18px;font:inherit;color:inherit;background:transparent;cursor:pointer;margin:6px 6px 0 0}
+button:hover,button[aria-pressed=true]{color:white;background:#172f44}
+@media(max-width:760px){main{flex-direction:column-reverse;text-align:center}figure{width:min(100%,55vh)}section{padding:12px}h1{margin:10px 0}p{font-size:15px}}
+</style>
+<main>
+<section>
+<small>HORNERO LABS · BOCETO 03</small>
+<h1>El <em>tero</em></h1>
+<p>Mové el cursor para que te siga con la mirada. Tocá el tero para escuchar su canto.</p>
+<button id="call">Escuchar canto</button><button id="pause">Pausar</button>
+<p style="font-size:12px"><a href="https://commons.wikimedia.org/wiki/File:Vanellus_Chilensis.ogg">Canto de Eurico Zimbres</a> · Fragmentos filtrados y nivelados · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></p>
+<a href="../../index.html">Ver la portada con el vuelo</a>
+</section>
+<figure>
+<img src="../../rama.webp" alt="">
+<img id="still" src="tero.webp" alt="Tero en la rama frente al Río de la Plata">
+<canvas width="1254" height="1254" aria-label="Tero animado"></canvas>
+</figure>
+</main>
+<script src="tero.js"></script>
+</html>

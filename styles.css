@@ -196,14 +196,45 @@ main {
   color: inherit;
   cursor: default;
 }
-/* Follow the bird's silhouette as the banner scales. */
+/* Let the airborne bird clear the sticky navigation without lifting the page. */
+.mast.in-flight {
+  mix-blend-mode: normal;
+}
+.mast.in-flight .landscape {
+  mix-blend-mode: multiply;
+}
+.mast.in-flight a > svg {
+  z-index: 5;
+  pointer-events: none;
+}
+.branch,
 .song {
   position: absolute;
-  inset: 13% 2% 0 67%;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
+}
+.landscape .empty-branch {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Trace the branch with extra room around the twigs for touch. */
+.branch {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(
+    2% 76%, 11% 75%, 16% 83%, 23% 80%, 32% 85%, 42% 78%,
+    52% 83%, 58% 65%, 68% 76%, 74% 76%, 92% 64%, 100% 48%,
+    100% 70%, 93% 80%, 73% 95%, 68% 92%, 57% 100%, 42% 91%,
+    32% 96%, 24% 91%, 16% 94%, 10% 90%, 3% 94%
+  );
+}
+.song {
+  inset: 13% 2% 0 67%;
   clip-path: polygon(
     2% 5%, 20% 5%, 26% 2%, 34% 1%, 41% 4%, 48% 14%,
     60% 20%, 70% 31%, 78% 50%, 100% 100%, 91% 100%,
@@ -212,7 +243,26 @@ main {
     24% 24%, 23% 15%, 17% 10%, 2% 8%
   );
 }
-.mast:has(.song:focus-visible) {
+/* 620px square at (1476, 42) in the 2172 × 724 cover. */
+.lapwing {
+  position: absolute;
+  top: 5.8%;
+  left: 67.96%;
+  width: 28.55%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: 40% 90%;
+}
+.lapwing canvas {
+  width: 100%;
+  vertical-align: top;
+}
+.mast .lapwing [hidden] {
+  display: none;
+}
+.mast:has(.lapwing:focus-visible, .song:focus-visible, .branch:focus-visible) {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
@@ -233,14 +283,50 @@ main {
   text-align: center;
   pointer-events: none;
 }
-.mast strong {
+.wordmark {
+  border: 0;
+  padding: 0;
+  background: none;
+  touch-action: manipulation;
   font:
     normal 9.55vw/1 Georgia,
     serif;
   letter-spacing: -0.075em;
   color: var(--ink);
 }
-.mast strong span {
+/* Reserve the original heading width so the tagline stays centered. */
+.wordmark::before {
+  content: "Hornero Labs";
+  display: block;
+  height: 0;
+  visibility: hidden;
+  white-space: nowrap;
+}
+.bird-name {
+  display: inline-block;
+  text-align: left;
+}
+.bird-name::before {
+  content: attr(data-name);
+  display: block;
+  height: 0;
+  visibility: hidden;
+}
+.bird-name:empty::after {
+  content: "\200b";
+}
+#show-tero .bird-name {
+  text-decoration: underline;
+  text-underline-offset: inherit;
+}
+#show-tero {
+  white-space: nowrap;
+}
+.wordmark:enabled {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.wordmark .labs {
   color: var(--rust);
 }
 .mast .label {
@@ -458,12 +544,13 @@ footer {
     left: 21%;
     top: 16%;
   }
-  .mast strong {
+  .wordmark {
     font-size: 10vw;
     display: block;
     line-height: 0.83;
   }
-  .mast strong span {
+  .wordmark::before { content: "Hornero"; }
+  .wordmark .labs {
     display: block;
   }
   .mast .label {
@@ -553,7 +640,24 @@ h1 em {
 .mast a svg {
   overflow: visible;
 }
+@property --idle-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --gaze {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --attention {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .head {
+  transform: rotate(calc(var(--idle-angle, 0deg) * (1 - var(--attention, 0)) + var(--gaze, 0deg) * var(--attention, 0)));
+  transition: --attention 350ms ease, --gaze 160ms ease-out;
   transform-origin: 1686px 223px;
   animation: look 7s ease-in-out infinite;
 }
@@ -568,19 +672,19 @@ h1 em {
   40%,
   68%,
   100% {
-    transform: rotate(0);
+    --idle-angle: 0deg;
   }
   17%,
   26% {
-    transform: rotate(-7deg);
+    --idle-angle: -7deg;
   }
   29%,
   36% {
-    transform: rotate(-4deg);
+    --idle-angle: -4deg;
   }
   72%,
   80% {
-    transform: rotate(5deg);
+    --idle-angle: 5deg;
   }
 }
 @keyframes flick {
@@ -769,4 +873,14 @@ body:has(dialog[open]) {
 footer {
   gap: 24px;
   line-height: 1.6;
+}
+
+#crossing, #settled-shore, .mast.turning:not(.uruguay) #uruguay-shore {
+  display: none;
+}
+.mast.turning #crossing, .mast.uruguay:not(.turning) #settled-shore {
+  display: inline;
+}
+#turning-sky {
+  transform-origin: 387px 353px;
 }

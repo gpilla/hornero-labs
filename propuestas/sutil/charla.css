@@ -1,0 +1,33 @@
+.brand{transition:transform .48s ease,opacity .32s;transform-origin:left top}
+.brand .label{transition:opacity .18s}
+.conversando .brand{transform:translateY(-7.5vw) scale(.25)}
+.conversando .label{visibility:hidden;opacity:0}
+#charla{position:absolute;left:6.5%;width:54%;top:14%;animation:aparece .35s .1s both}
+@keyframes aparece{from{opacity:0;transform:translateY(5px)}}
+.mensaje{position:relative;display:flex;align-items:center;min-height:8.6vw;background:#f3f6fa;border:1px solid #ccd9df;border-radius:1.7vw;padding:1.55vw 2.15vw;font:normal 2.72vw/1.1 Georgia;letter-spacing:-.04em;text-wrap:pretty}
+.mensaje:after,.mensaje:before{content:"";position:absolute;left:100%;top:1.65vw;width:5.9vw;height:1.8vw;background:#ccd9df;clip-path:polygon(0 0,100% 0,0 100%)}
+.mensaje:after{background:inherit;transform:translate(-2px,1px) scale(.94,.91);transform-origin:left top}
+#respuesta,.pie{display:flex;align-items:center;justify-content:space-between}
+#respuesta{margin:1.3vw 1vw .6vw 0;border-bottom:1px solid #8b999e;padding:0 0 .65vw;gap:8px}
+#respuesta:focus-within{border-color:var(--ink)}
+#respuesta input{border:0;background:none;outline:none;font:normal clamp(16px,1.42vw,24px) Arial;min-width:0;flex:1;color:inherit;padding:5px 0}
+#respuesta button{border:0;border-radius:50%;background:var(--rust);color:white;font:24px Arial;width:clamp(36px,3.2vw,54px);aspect-ratio:1;cursor:pointer}
+.pie{color:#566774;font-size:12px;margin-right:1vw}
+.pie button,#volver{border:0;color:var(--rust);font:600 13px Arial;padding:3px 0;cursor:pointer;background:none}
+#registro[open]{display:block;position:fixed;inset:0;margin:auto;width:min(90%,550px);height:fit-content;max-height:70dvh;overflow:auto;padding:28px;background:var(--paper);color:var(--ink);border-radius:20px}
+#registro h2{font-size:30px;margin:0 0 20px}
+#volver{float:right}
+#registro p{font:16px/1.45 Arial;overflow-wrap:anywhere;margin:15px 0}
+#registro b{display:block;color:var(--rust);font-size:13px}
+@media(max-width:900px){
+.conversando .brand{opacity:0;visibility:hidden}
+.conversando .mast{padding-bottom:100px}
+#charla{inset:0 0 auto 16.6667%;width:auto;height:40vw}
+.mensaje{position:absolute;top:1vw;left:5%;width:48%;border-radius:15px;min-height:19vw;font-size:clamp(18px,4.6vw,32px);padding:2.5vw 3vw}
+.mensaje:before,.mensaje:after{top:5.5vw;width:7.5vw;height:3vw}
+.mensaje.larga{font-size:clamp(15px,3.9vw,29px)}
+#respuesta,.pie{position:absolute;left:6.5%;width:87%;top:100%;margin:0}
+#respuesta{padding:7px 0}
+.pie{top:calc(100% + 60px)}
+}
+@media(prefers-reduced-motion:reduce){#charla,.brand{animation:none;transition:none}}
